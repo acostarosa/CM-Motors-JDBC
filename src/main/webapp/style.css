@@ -1,0 +1,643 @@
+/* ==========================================
+   C&M MOTORS - ESTILOS GENERALES
+   Taller automotriz de vehículos livianos
+   ========================================== */
+
+/* 1. VARIABLES */
+:root {
+    --azul-oscuro: #172b4d;
+    --azul-principal: #2864a5;
+    --azul-hover: #174678;
+    --verde: #16a34a;
+    --rojo: #dc2626;
+    --fondo-pagina: #f3f5f8;
+    --blanco: #ffffff;
+    --borde: #cbd2dc;
+    --texto: #263238;
+    --sombra: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. CONFIGURACIÓN GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo-pagina);
+    color: var(--texto);
+}
+
+h1, h2, h3 {
+    color: var(--azul-oscuro);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 3. ESTRUCTURA PRINCIPAL */
+.contenedor {
+    min-height: 100vh;
+}
+
+.contenido {
+    margin-left: 250px;
+    min-height: 100vh;
+    min-width: 0;
+    padding: 25px;
+}
+
+/* 4. MENÚ LATERAL */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 22px 15px;
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+/* Logo */
+.logo,
+.marca {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.logo h2,
+.marca h2 {
+    margin: 0 0 8px;
+    color: var(--blanco);
+    font-size: 23px;
+}
+
+.logo p,
+.marca p {
+    margin: 7px 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+/* Botones del menú */
+.sidebar > button,
+.menu button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--blanco);
+    text-align: left;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.sidebar > button:hover,
+.menu button:hover,
+.sidebar > button.activo,
+.menu button.activo {
+    background: var(--azul-principal);
+}
+
+/* 5. ENCABEZADO */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+/* 6. VISTAS */
+.vista {
+    display: none;
+}
+
+.vista.activa {
+    display: block;
+}
+
+/* 7. PANELES Y RECUADROS */
+.recuadro-acceso,
+.recuadro-seccion,
+.bienvenida,
+#pantalla-servicio,
+#pantalla-orden,
+#pantalla-inventario,
+#pantalla-proveedores,
+#pantalla-proveedor,
+#pantalla-facturacion,
+#pantalla-estado {
+    margin-bottom: 22px;
+    padding: 24px;
+    border-radius: 10px;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+.recuadro-seccion h2,
+.bienvenida h2 {
+    margin-top: 0;
+}
+
+/* 8. TARJETAS DEL PANEL PRINCIPAL */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.tarjeta {
+    padding: 22px;
+    border-radius: 10px;
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+.tarjeta p {
+    margin-bottom: 0;
+}
+
+/* 9. FORMULARIOS */
+.formulario,
+#pantalla-cliente form,
+#pantalla-vehiculo form,
+#pantalla-servicio form,
+#pantalla-orden form,
+#pantalla-inventario form,
+#pantalla-proveedores form,
+#pantalla-proveedor form,
+#pantalla-facturacion form,
+#pantalla-estado form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 650px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: var(--blanco);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 2px rgba(40, 100, 165, 0.12);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: #f1f3f5;
+    cursor: not-allowed;
+}
+
+/* 10. CAMPOS Y DISTRIBUCIÓN */
+.campo {
+    width: 100%;
+}
+
+.completo {
+    width: 100%;
+}
+
+.botones {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* 11. BOTONES GENERALES */
+.boton,
+button.boton-guardar,
+button.boton-entrar {
+    display: inline-block;
+    min-width: 135px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.boton.actualizar {
+    background: var(--azul-principal);
+}
+
+.boton.actualizar:hover {
+    background: var(--azul-hover);
+}
+
+.boton.guardar,
+button.boton-guardar {
+    background: var(--verde);
+}
+
+.boton.guardar:hover,
+button.boton-guardar:hover {
+    background: #15803d;
+}
+
+.boton.eliminar {
+    background: var(--rojo);
+}
+
+.boton.eliminar:hover {
+    background: #b91c1c;
+}
+
+button.boton-entrar {
+    background: var(--azul-principal);
+}
+
+button.boton-entrar:hover {
+    background: var(--azul-hover);
+}
+
+.boton:disabled,
+button:disabled {
+    background: #9ca3af;
+    color: var(--blanco);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* 12. CONSULTAS */
+.consulta {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #e1e6ed;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.consulta h2 {
+    margin-top: 0;
+}
+
+#datosClienteSeleccionado,
+#vehiculosDelCliente {
+    margin-top: 18px;
+}
+
+#datosClienteSeleccionado input {
+    margin-bottom: 10px;
+}
+
+/* 13. MENSAJES */
+.mensaje {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 14. TABLAS */
+table {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    background: var(--blanco);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--borde);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* 15. COLORES DE LOS MÓDULOS */
+#pantalla-usuario .recuadro-seccion {
+    border-top: 4px solid #7c3aed;
+}
+
+#pantalla-cliente .recuadro-seccion {
+    border-top: 4px solid #ea8b45;
+}
+
+#pantalla-vehiculo .recuadro-seccion {
+    border-top: 4px solid #0d9488;
+}
+
+#pantalla-servicio {
+    border-top: 4px solid #16a34a;
+}
+
+#pantalla-orden {
+    border-top: 4px solid #8b5cf6;
+}
+
+#pantalla-inventario {
+    border-top: 4px solid #2563eb;
+}
+
+#pantalla-proveedores,
+#pantalla-proveedor,
+#pantalla-facturacion {
+    border-top: 4px solid #db2777;
+}
+
+#pantalla-estado {
+    border-top: 4px solid #16a34a;
+}
+
+/* 16. IMÁGENES */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 17. TABLET */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .contenido {
+        margin-left: 220px;
+        padding: 20px;
+    }
+}
+
+/* 18. CELULARES */
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .contenido {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado h1 {
+        font-size: 21px;
+    }
+
+    .recuadro-seccion,
+    .bienvenida,
+    .recuadro-acceso {
+        padding: 17px;
+    }
+
+    .botones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .boton,
+    button.boton-guardar,
+    button.boton-entrar {
+        width: 100%;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+#aplicacion[hidden] {
+    display: none !important;
+}
+/* AJUSTE DEL TAMAÑO DEL INICIO DE SESIÓN */
+
+/* AJUSTE COMPACTO DEL INICIO DE SESIÓN */
+
+#pantallaAcceso[hidden] {
+    display: none !important;
+}
+
+#pantallaAcceso {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+#pantallaAcceso .recuadro-acceso {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 25px 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+#pantallaAcceso .logo-acceso h1 {
+    margin: 0 0 5px;
+    font-size: 23px;
+}
+
+#pantallaAcceso h2 {
+    margin: 10px 0 7px;
+    font-size: 19px;
+}
+
+#pantallaAcceso .texto-acceso {
+    margin: 5px 0 12px;
+    font-size: 13px;
+}
+
+#pantallaAcceso .campo {
+    margin-bottom: 8px;
+}
+
+#pantallaAcceso input {
+    min-height: 36px;
+    padding: 8px 10px;
+}
+
+#pantallaAcceso .boton-acceso {
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+    padding: 10px 15px;
+}
+
+#pantallaAcceso .recuperar-contrasena {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+/* ==========================================
+   C&M MOTORS - COLORES VISUALES
+   SIN CAMBIAR MEDIDAS NI BOTONES
+   ========================================== */
+
+/* FONDO GENERAL */
+body {
+    background: #EEF2F7;
+}
+
+/* HOJAS Y PANELES DE LOS MÓDULOS */
+.recuadro-seccion {
+    background: #FFFFFF;
+    border-color: #D5DFEA;
+}
+
+/* PANELES DE CONSULTA */
+.consulta {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+/* FORMULARIOS DE LOS MÓDULOS */
+#pantalla-cliente form,
+#pantalla-vehiculo form {
+    background: #FFF7ED;
+    border-color: #FED7AA;
+}
+
+#pantalla-servicio form {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+#pantalla-orden form {
+    background: #F5F3FF;
+    border-color: #DDD6FE;
+}
+
+#pantalla-inventario form {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+#pantalla-proveedor form,
+#pantalla-proveedores form {
+    background: #FDF2F8;
+    border-color: #FBCFE8;
+}
+
+#pantalla-facturacion form {
+    background: #FFF7ED;
+    border-color: #FED7AA;
+}
+
+/* TARJETAS DEL PANEL PRINCIPAL */
+.tarjetas .tarjeta:nth-child(1) {
+    background: #FFF1E6;
+    border: 1px solid #FDBA74;
+}
+
+.tarjetas .tarjeta:nth-child(2) {
+    background: #E0F7FA;
+    border: 1px solid #80DEEA;
+}
+
+.tarjetas .tarjeta:nth-child(3) {
+    background: #E8F5E9;
+    border: 1px solid #A5D6A7;
+}
+
+.tarjetas .tarjeta:nth-child(4) {
+    background: #F3E8FF;
+    border: 1px solid #D8B4FE;
+}
+
+.tarjetas .tarjeta:nth-child(5) {
+    background: #E8F0FE;
+    border: 1px solid #A5BFF0;
+}
+
+.tarjetas .tarjeta:nth-child(6) {
+    background: #FCE7F3;
+    border: 1px solid #F9A8D4;
+}
+
+.tarjetas .tarjeta:nth-child(7) {
+    background: #FFF7ED;
+    border: 1px solid #FDBA74;
+}
+
+/* FONDO DEL INICIO DE SESIÓN */
+#pantallaAcceso {
+    background: #E8EEF7;
+}
+
+#pantallaAcceso .recuadro-acceso {
+    background: #FFFFFF;
+    border: 1px solid #D5DFEA;
+}

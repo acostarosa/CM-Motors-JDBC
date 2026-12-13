@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.referencedLibraries": [
+        "src\\conexion\\Lib\\jbcrypt-0.4.jar",
+        "c:\\Users\\acost\\OneDrive\\Desktop\\C&M_Motors_AA2_EV01\\src\\conexion\\Lib\\mysql-connector-j-26.10.0.jar"
+    ]
+}

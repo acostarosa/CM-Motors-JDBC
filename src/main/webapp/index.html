@@ -1,0 +1,710 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C&M Motors | Taller Automotriz</title>
+ <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <!-- PANTALLA DE INICIO DE SESIÓN -->
+<section id="pantallaAcceso" class="pantalla-acceso">
+
+    <div class="recuadro-acceso">
+
+        <div class="logo-acceso">
+            <h1>C&M Motors</h1>
+            <p>Taller automotriz</p>
+        </div>
+
+        <h2>Inicio de sesión</h2>
+        <p class="texto-acceso">
+            Ingresa tus datos para acceder al sistema.
+        </p>
+
+        <form id="formularioAcceso">
+    
+        
+            <div class="campo">
+                <label for="nombreUsuario">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="nombreUsuario"
+                    name="correo"
+                    placeholder="Ingrese su correo electrónico"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    placeholder="Ingrese su contraseña"
+                    required>
+            </div>
+
+            <button type="submit" class="boton guardar boton-acceso">
+                Iniciar sesión
+            </button>
+
+            <p id="mensajeAcceso" class="mensaje"></p>
+
+            <p class="recuperar-contrasena">
+                ¿Olvidaste tu contraseña?
+                <a href="#" id="enlaceRecuperar">
+                    Haz clic aquí para recuperarla
+                </a>
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+<div class="contenedor" id="aplicacion" hidden>
+  <!-- MENÚ LATERAL -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <h2>C&M Motors</h2>
+        <p>Taller automotriz</p>
+    </div>
+
+    <nav class="menu">
+
+         <button class="activo"
+                onclick="mostrarVista('principal', this)"
+                data-pantalla="panel">
+            Panel principal
+        </button>
+
+        <button onclick="mostrarVista('cliente', this)" data-pantalla="cliente">Clientes</button>
+        <button onclick="mostrarVista('vehiculo', this)" data-pantalla="vehiculo">Vehículos</button>
+        <button onclick="mostrarVista('servicio', this)" data-pantalla="servicio">Servicios</button>
+        <button onclick="mostrarVista('orden', this)" data-pantalla="orden">Órdenes de trabajo</button>
+        <button onclick="mostrarVista('inventario', this)" data-pantalla="inventario">Inventario y repuestos</button>
+        <button onclick="mostrarVista('proveedor', this)" data-pantalla="proveedor">Proveedores</button>
+        <button onclick="mostrarVista('facturacion', this)" data-pantalla="facturacion">Facturación</button>
+
+    </nav>
+
+</aside>
+
+   
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+<header class="encabezado">
+    <div>
+        <h1>C&M Motors</h1>
+        <span>Gestión del taller</span>
+    </div>
+
+    <div class="perfil-usuario">
+        <div class="icono-perfil">U</div>
+
+        <div class="datos-perfil">
+            <strong id="nombreUsuarioActivo">Usuario</strong>
+            <span id="rolUsuarioActivo">Perfil</span>
+        </div>
+    </div>
+</header>
+       
+        <!-- PANEL PRINCIPAL -->
+        <section class="vista activa" id="pantalla-principal">
+            <div class="bienvenida">
+                <h2>Bienvenido a C&M Motors</h2>
+                <p>
+                    Plataforma de gestión integral para vehículos livianos.
+                    Administra clientes, vehículos, servicios y operaciones
+                    del taller desde un solo lugar.
+                </p>
+            </div>
+
+        
+            <div class="tarjetas">
+
+   
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista,Mecánico">
+        <h3>Gestión de clientes</h3>
+        <p>Registrar y consultar clientes.</p>
+        <button type="button" onclick="mostrarVista('cliente', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista,Mecánico">
+        <h3>Gestión de vehículos</h3>
+        <p>Registrar y consultar vehículos.</p>
+        <button type="button" onclick="mostrarVista('vehiculo', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista,Mecánico">
+        <h3>Control de servicios</h3>
+        <p>Administrar servicios del taller.</p>
+        <button type="button" onclick="mostrarVista('servicio', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista,Mecánico">
+        <h3>Órdenes de trabajo</h3>
+        <p>Controlar trabajos del taller.</p>
+        <button type="button" onclick="mostrarVista('orden', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista">
+        <h3>Inventario y repuestos</h3>
+        <p>Controlar existencias.</p>
+        <button type="button" onclick="mostrarVista('inventario', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador">
+        <h3>Gestión de proveedores</h3>
+        <p>Registrar y consultar proveedores.</p>
+        <button type="button" onclick="mostrarVista('proveedor', null)">Abrir módulo</button>
+    </div>
+
+    <div class="tarjeta" data-roles="Administrador,Recepcionista">
+        <h3>Facturación</h3>
+        <p>Administrar facturas.</p>
+        <button type="button" onclick="mostrarVista('facturacion', null)">Abrir módulo</button>
+    </div>
+
+</div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section class="vista" id="pantalla-cliente">
+            <div class="recuadro-seccion">
+                <h2>Registro de clientes</h2>
+                <p>Ingresa los datos personales del cliente.</p>
+
+                <form id="formularioCliente">
+                    <div class="campo">
+                        <label for="nombreCliente">Nombre completo</label>
+                        <input type="text" id="nombreCliente" name="nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipoDocumento">Tipo de documento</label>
+                        <select id="tipoDocumento" name="tipoDocumento" required>
+                            <option value="">Seleccionar</option>
+                            <option value="CC">Cédula de ciudadanía</option>
+                            <option value="CE">Cédula de extranjería</option>
+                            <option value="NIT">NIT</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="documentoCliente">Número de documento</label>
+                        <input type="text" id="documentoCliente" name="documento" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefonoCliente">Teléfono</label>
+                        <input type="tel" id="telefonoCliente" name="telefono" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correoCliente">Correo electrónico</label>
+                        <input type="email" id="correoCliente" name="correo">
+                    </div>
+
+                    <div class="campo">
+                        <label for="direccionCliente">Dirección</label>
+                        <input type="text" id="direccionCliente" name="direccion">
+                    </div>
+
+                    <div class="campo completo botones">
+                        <button type="submit" class="boton guardar">
+                            Registrar cliente
+                        </button>
+                    </div>
+                </form>
+
+                <p id="mensajeCliente" class="mensaje"></p>
+
+                <div class="consulta">
+                    <h2>Consultar clientes</h2>
+                    <label for="consultaCliente">Seleccionar cliente</label>
+                    <select id="consultaCliente">
+                        <option value="">Seleccionar cliente</option>
+                    </select>
+
+                    <div id="datosClienteSeleccionado"></div>
+                    <div id="vehiculosDelCliente"></div>
+<div class="botones">
+    <button type="button" class="boton actualizar"
+            id="btnEditarCliente">
+        Actualizar cliente
+    </button>
+
+    <button type="button" class="boton guardar"
+            id="btnGuardarCambiosCliente" disabled>
+        Guardar cambios
+    </button>
+
+    <button type="button" class="boton eliminar"
+            id="btnEliminarCliente">
+        Eliminar cliente
+    </button>
+</div>
+
+<p id="mensajeEdicionCliente" class="mensaje"></p>
+</div>
+            </div>
+        </section>
+
+        <!-- VEHÍCULOS -->
+        <section class="vista" id="pantalla-vehiculo">
+            <div class="recuadro-seccion">
+                <h2>Registro de vehículos</h2>
+                <p>Registra los vehículos asociados a los clientes.</p>
+
+                <form id="formularioVehiculo">
+                    <div class="campo">
+                        <label for="placaVehiculo">Placa</label>
+                        <input type="text" id="placaVehiculo" name="placa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="marcaVehiculo">Marca</label>
+                        <input type="text" id="marcaVehiculo" name="marca" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="modeloVehiculo">Modelo</label>
+                        <input type="text" id="modeloVehiculo" name="modelo" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="anioVehiculo">Año</label>
+                        <input type="number" id="anioVehiculo" name="anio">
+                    </div>
+
+                    <div class="campo">
+                        <label for="colorVehiculo">Color</label>
+                        <input type="text" id="colorVehiculo" name="color">
+                    </div>
+
+                    <div class="campo">
+                        <label for="kilometrajeVehiculo">Kilometraje</label>
+                        <input type="number" id="kilometrajeVehiculo" name="kilometraje">
+                    </div>
+
+                    <div class="campo completo">
+                        <label for="propietarioVehiculo">Propietario</label>
+                        <select id="propietarioVehiculo" name="idCliente" required>
+                            <option value="">Seleccionar cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="campo completo botones">
+                        <button type="submit" class="boton guardar">
+                            Registrar vehículo
+                        </button>
+                    </div>
+                </form>
+
+                <p id="mensajeVehiculo" class="mensaje"></p>
+
+                <div class="consulta">
+    <h2>Consultar vehículos</h2>
+
+    <label for="consultaVehiculo">Seleccionar vehículo</label>
+    <select id="consultaVehiculo">
+        <option value="">Seleccionar vehículo</option>
+    </select>
+
+    <div id="listaVehiculos"></div>
+                    <div class="botones">
+                        <button type="button" class="boton actualizar"
+                                id="btnActualizarVehiculo">
+                            Actualizar vehículo
+                        </button>
+
+                        <button type="button" class="boton eliminar"
+                                id="btnEliminarVehiculo">
+                            Eliminar vehículo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- SERVICIOS -->
+<section class="vista" id="pantalla-servicio">
+    <div class="recuadro-seccion modulo-servicio">
+        <div class="titulo-modulo">
+            <h2>Gestión de servicios</h2>
+            <p>Registro y administración de los servicios ofrecidos por el taller.</p>
+        </div>
+
+        <form id="formularioServicio" class="formulario-modulo">
+
+            <div class="campo">
+                <label for="nombreServicio">Nombre del servicio</label>
+                <input type="text" id="nombreServicio" placeholder="Ej. Cambio de aceite">
+            </div>
+
+            <div class="campo">
+                <label for="precioServicio">Precio del servicio</label>
+                <input type="number" id="precioServicio" min="0" step="0.01" placeholder="Ingrese el precio">
+            </div>
+
+            <div class="campo completo">
+                <label for="descripcionServicio">Descripción</label>
+                <textarea id="descripcionServicio" placeholder="Descripción del servicio"></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="estadoServicio">Estado</label>
+                <select id="estadoServicio">
+                    <option value="">Seleccionar estado</option>
+                    <option value="1">Activo</option>
+                    <option value="0">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="campo completo botones">
+                <button type="button" class="boton guardar">Registrar servicio</button>
+                <button type="button" class="boton actualizar">Actualizar servicio</button>
+                <button type="button" class="boton consultar">Consultar servicios</button>
+                <button type="button" class="boton eliminar">Eliminar servicio</button>
+            </div>
+        </form>
+
+        <div class="consulta">
+            <h3>Consulta de servicios</h3>
+            <select id="consultaServicio">
+                <option value="">Seleccionar servicio</option>
+            </select>
+            <div id="listaServicios"></div>
+        </div>
+    </div>
+</section>
+
+    <!-- ÓRDENES DE TRABAJO -->
+<section class="vista" id="pantalla-orden">
+    <div class="recuadro-seccion modulo-orden">
+        <div class="titulo-modulo">
+            <h2>Órdenes de trabajo</h2>
+            <p>Control y seguimiento de los trabajos realizados en el taller.</p>
+        </div>
+
+        <form id="formularioOrden" class="formulario-modulo">
+
+            <div class="campo">
+                <label for="clienteOrden">Cliente</label>
+                <select id="clienteOrden">
+                    <option value="">Seleccionar cliente</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="vehiculoOrden">Vehículo</label>
+                <select id="vehiculoOrden">
+                    <option value="">Seleccionar vehículo</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="fechaIngresoOrden">Fecha de ingreso</label>
+                <input type="date" id="fechaIngresoOrden">
+            </div>
+
+            <div class="campo">
+                <label for="fechaEntregaOrden">Fecha de entrega</label>
+                <input type="date" id="fechaEntregaOrden">
+            </div>
+
+            <div class="campo completo">
+                <label for="problemaOrden">Descripción del problema</label>
+                <textarea id="problemaOrden" placeholder="Describa el problema del vehículo"></textarea>
+            </div>
+
+            <div class="campo completo">
+                <label for="diagnosticoOrden">Diagnóstico</label>
+                <textarea id="diagnosticoOrden" placeholder="Ingrese el diagnóstico técnico"></textarea>
+            </div>
+
+            <div class="campo completo">
+                <label for="observacionesOrden">Observaciones</label>
+                <textarea id="observacionesOrden" placeholder="Observaciones adicionales"></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="estadoOrden">Estado de la orden</label>
+                <select id="estadoOrden">
+                    <option value="">Seleccionar estado</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="Finalizada">Finalizada</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+            </div>
+
+            <div class="campo completo botones">
+                <button type="button" class="boton guardar">Registrar orden</button>
+                <button type="button" class="boton actualizar">Actualizar orden</button>
+                <button type="button" class="boton consultar">Consultar órdenes</button>
+                <button type="button" class="boton eliminar">Eliminar orden</button>
+            </div>
+        </form>
+
+        <div class="consulta">
+            <h3>Consulta de órdenes de trabajo</h3>
+            <select id="consultaOrden">
+                <option value="">Seleccionar orden</option>
+            </select>
+            <div id="listaOrdenes"></div>
+        </div>
+    </div>
+</section>
+
+            
+           
+                
+
+<!-- INVENTARIO Y REPUESTOS -->
+<section class="vista" id="pantalla-inventario">
+    <div class="recuadro-seccion modulo-inventario">
+        <div class="titulo-modulo">
+            <h2>Inventario y repuestos</h2>
+            <p>Control interno de repuestos y existencias del taller.</p>
+        </div>
+
+        <form id="formularioInventario" class="formulario-modulo">
+
+            <div class="campo">
+                <label for="referenciaRepuesto">Referencia</label>
+                <input type="text" id="referenciaRepuesto" placeholder="Referencia del repuesto">
+            </div>
+
+            <div class="campo">
+                <label for="nombreRepuesto">Nombre del repuesto</label>
+                <input type="text" id="nombreRepuesto" placeholder="Nombre del repuesto">
+            </div>
+
+            <div class="campo">
+                <label for="marcaRepuesto">Marca</label>
+                <input type="text" id="marcaRepuesto" placeholder="Marca">
+            </div>
+
+            <div class="campo">
+                <label for="cantidadRepuesto">Cantidad disponible</label>
+                <input type="number" id="cantidadRepuesto" min="0" placeholder="Cantidad">
+            </div>
+
+            <div class="campo">
+                <label for="stockMinimoRepuesto">Stock mínimo</label>
+                <input type="number" id="stockMinimoRepuesto" min="0" placeholder="Stock mínimo">
+            </div>
+
+            <div class="campo">
+                <label for="precioCompraRepuesto">Precio de compra</label>
+                <input type="number" id="precioCompraRepuesto" min="0" step="0.01" placeholder="Precio de compra">
+            </div>
+
+            <div class="campo">
+                <label for="precioVentaRepuesto">Precio de venta</label>
+                <input type="number" id="precioVentaRepuesto" min="0" step="0.01" placeholder="Precio de venta">
+            </div>
+
+            <div class="campo">
+                <label for="proveedorRepuesto">Proveedor</label>
+                <select id="proveedorRepuesto">
+                    <option value="">Seleccionar proveedor</option>
+                </select>
+            </div>
+
+            <div class="campo completo">
+                <label for="descripcionRepuesto">Descripción</label>
+                <textarea id="descripcionRepuesto" placeholder="Descripción del repuesto"></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="estadoRepuesto">Estado</label>
+                <select id="estadoRepuesto">
+                    <option value="">Seleccionar estado</option>
+                    <option value="1">Activo</option>
+                    <option value="0">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="campo completo botones">
+                <button type="button" class="boton guardar">Registrar repuesto</button>
+                <button type="button" class="boton actualizar">Actualizar repuesto</button>
+                <button type="button" class="boton consultar">Consultar repuestos</button>
+                <button type="button" class="boton eliminar">Eliminar repuesto</button>
+            </div>
+        </form>
+
+        <div class="consulta">
+            <h3>Consulta de inventario</h3>
+            <select id="consultaRepuesto">
+                <option value="">Seleccionar repuesto</option>
+            </select>
+            <div id="listaRepuestos"></div>
+        </div>
+    </div>
+</section>
+<!-- PROVEEDORES -->
+<section class="vista" id="pantalla-proveedor">
+    <div class="recuadro-seccion modulo-proveedor">
+        <div class="titulo-modulo">
+            <h2>Gestión de proveedores</h2>
+            <p>Registro y consulta de proveedores del taller.</p>
+        </div>
+
+        <form id="formularioProveedor" class="formulario-modulo">
+
+            <div class="campo">
+                <label for="nombreProveedor">Nombre del proveedor</label>
+                <input type="text" id="nombreProveedor" placeholder="Nombre del proveedor">
+            </div>
+
+            <div class="campo">
+                <label for="nitProveedor">NIT</label>
+                <input type="text" id="nitProveedor" placeholder="Número de identificación">
+            </div>
+
+            <div class="campo">
+                <label for="telefonoProveedor">Teléfono</label>
+                <input type="tel" id="telefonoProveedor" placeholder="Teléfono de contacto">
+            </div>
+
+            <div class="campo">
+                <label for="correoProveedor">Correo electrónico</label>
+                <input type="email" id="correoProveedor" placeholder="Correo electrónico">
+            </div>
+
+            <div class="campo">
+                <label for="ciudadProveedor">Ciudad</label>
+                <input type="text" id="ciudadProveedor" placeholder="Ciudad">
+            </div>
+
+            <div class="campo">
+                <label for="direccionProveedor">Dirección</label>
+                <input type="text" id="direccionProveedor" placeholder="Dirección">
+            </div>
+
+            <div class="campo">
+                <label for="estadoProveedor">Estado</label>
+                <select id="estadoProveedor">
+                    <option value="">Seleccionar estado</option>
+                    <option value="1">Activo</option>
+                    <option value="0">Inactivo</option>
+                </select>
+            </div>
+
+            <div class="campo completo botones">
+                <button type="button" class="boton guardar">Registrar proveedor</button>
+                <button type="button" class="boton actualizar">Actualizar proveedor</button>
+                <button type="button" class="boton consultar">Consultar proveedores</button>
+                <button type="button" class="boton eliminar">Eliminar proveedor</button>
+            </div>
+        </form>
+
+        <div class="consulta">
+            <h3>Consulta de proveedores</h3>
+            <select id="consultaProveedor">
+                <option value="">Seleccionar proveedor</option>
+            </select>
+            <div id="listaProveedores"></div>
+        </div>
+    </div>
+</section>
+
+   <!-- FACTURACIÓN -->
+<section class="vista" id="pantalla-facturacion">
+    <div class="recuadro-seccion modulo-facturacion">
+        <div class="titulo-modulo">
+            <h2>Facturación</h2>
+            <p>Administración y control de las facturas del taller.</p>
+        </div>
+
+        <form id="formularioFacturacion" class="formulario-modulo">
+
+            <div class="campo">
+                <label for="numeroFactura">Número de factura</label>
+                <input type="text" id="numeroFactura" placeholder="Número de factura">
+            </div>
+
+            <div class="campo">
+                <label for="ordenFactura">Orden de trabajo</label>
+                <select id="ordenFactura">
+                    <option value="">Seleccionar orden</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="fechaFactura">Fecha de facturación</label>
+                <input type="date" id="fechaFactura">
+            </div>
+
+            <div class="campo">
+                <label for="subtotalFactura">Subtotal</label>
+                <input type="number" id="subtotalFactura" min="0" step="0.01" placeholder="Subtotal">
+            </div>
+
+            <div class="campo">
+                <label for="ivaFactura">IVA</label>
+                <input type="number" id="ivaFactura" min="0" step="0.01" placeholder="Valor del IVA">
+            </div>
+
+            <div class="campo">
+                <label for="totalFactura">Total a pagar</label>
+                <input type="number" id="totalFactura" min="0" step="0.01" placeholder="Total a pagar">
+            </div>
+
+            <div class="campo">
+                <label for="metodoPagoFactura">Método de pago</label>
+                <select id="metodoPagoFactura">
+                    <option value="">Seleccionar método</option>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="estadoFactura">Estado de la factura</label>
+                <select id="estadoFactura">
+                    <option value="">Seleccionar estado</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Pagada">Pagada</option>
+                    <option value="Anulada">Anulada</option>
+                </select>
+            </div>
+
+            <div class="campo completo botones">
+                <button type="button" class="boton guardar">Registrar factura</button>
+                <button type="button" class="boton actualizar">Actualizar factura</button>
+                <button type="button" class="boton consultar">Consultar facturas</button>
+                <button type="button" class="boton eliminar">Eliminar factura</button>
+            </div>
+        </form>
+
+        <div class="consulta">
+            <h3>Consulta de facturación</h3>
+            <select id="consultaFactura">
+                <option value="">Seleccionar factura</option>
+            </select>
+            <div id="listaFacturas"></div>
+        </div>
+    </div>
+</section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
